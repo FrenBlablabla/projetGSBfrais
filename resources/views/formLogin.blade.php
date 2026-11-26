@@ -1,22 +1,30 @@
 @extends('layouts.master')
 
 @section('content')
-    <div class="container">
-        <h1>Liste des employés</h1>
+    <form method="POST" action="{{url('/authentifier')}}">
+        {{ csrf_field() }}
+    <h1>Authentification</h1>
+    <div class="col-md-12 card card-body bg-light"></div>
+    <div class="form-group">
+        <label class="col-md-3">Identifiant: </label>
+        <div class="col-md-6">
+            <input type="text" name="login" value="" class="form-control" required>
+        </div>
     </div>
-        <thead>
-        <tr>
-            <th>Civilité</th>
-        </tr>
-        </thead>
-        @foreach($employes as $emp)
-            <tr>
-                <td>{{$emp->civilite}}</td>
-                <td>{{$emp->nom}}</td>
-                <td>{{$emp->prenom}}</td>
-                <td>{{$emp->interet}}</td>
-                <td>{{$emp->profil}}</td>
-                <td>{{$emp->message}}</td>
-            </tr>
-        @endforeach
+    <div class="form-group">
+        <label class="col-md-3">Mot de passe: </label>
+        <div class="col-md-6">
+            <input type="password" name="pwd" value="" class="form-control" required>
+        </div>
+    </div>
+    <div class="form-group">
+        <div class="col-md-12 col-md-offset-3">
+            <button type="submit" class="btn btn-primary">Se connecter</button>
+            <button type="button" class="btn btn-secondary" onclick="if (confirm('Annulez le saisi?')) window.location='{{url('/')}}';"> Annuler </button>
+        </div>
+    </div>
+    </form>
+@if(isset($erreur))
+    <div class="alert-alert-danger" role="alert">{{$erreur}}</div>
+ @endif
 @endsection

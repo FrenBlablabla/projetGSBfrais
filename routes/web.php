@@ -11,3 +11,7 @@ Route::get('/', function () {
 Route::get('/connecter', [VisiteurController:: class, 'login']);
 
 Route::post('/authentifier', [VisiteurController:: class, 'auth']);
+
+Route::get('/déconnecter', [VisiteurController:: class, 'logout']);
+
+Route::post('/sortir', [VisiteurController:: class, 'signOut']);

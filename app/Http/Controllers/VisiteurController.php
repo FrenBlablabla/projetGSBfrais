@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\VisiteurService;
 use Illuminate\Http\Request;
+
 
 class VisiteurController extends Controller
 {
@@ -16,12 +18,23 @@ class VisiteurController extends Controller
         $login = $request->input('login');
         $pwd = $request->input('pwd');
 
-        $service = new VisiteurController();
+        $service = new VisiteurService();
         if ($service->signIn($login, $pwd)) {
             return redirect(url('/'));
         } else {
             $erreur = "Login ou mot de passe incorrect";
             return view('formLogin', compact('erreur'));
         }
+    }
+
+    public function logout()
+    {
+        return view('formLogout');
+    }
+
+    public function signOut(Request $request)
+    {
+        $request->session()->flush();
+        return redirect(url('/'));
     }
 }
