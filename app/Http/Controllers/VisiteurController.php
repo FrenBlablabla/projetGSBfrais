@@ -29,12 +29,8 @@ class VisiteurController extends Controller
 
     public function logout()
     {
-        return view('formLogout');
-    }
-
-    public function signOut(Request $request)
-    {
-        $request->session()->flush();
-        return redirect(url('/'));
+        $service =  new VisiteurService();
+        $service->signOut();
+        return redirect(url('/home'));
     }
 }
