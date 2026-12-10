@@ -31,6 +31,6 @@ class VisiteurController extends Controller
     {
         $service =  new VisiteurService();
         $service->signOut();
-        return redirect(url('/home'));
+        return redirect(url('/'));
     }
 }
